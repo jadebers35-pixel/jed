@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ryan Jade B. Paluga — Web Developer</title>
+  <meta name="description" content="Web Developer specializing in responsive, high-performing websites. Social Media Management and Graphics Design." />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #F8F7F4;
+      --light: #EDECE8;
+      --mid: #C8C5BC;
+      --dark: #2C2B28;
+      --accent: #3D6B5E;
+      --accent-light: #6B9E90;
+      --text: #2C2B28;
+      --muted: #7A7870;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+
+    /* NAV */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--light);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px; max-width: 1120px; margin: 0 auto;
+    }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--dark); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav { display: flex; align-items: center; gap: 6px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 8px 14px; border-radius: 6px; transition: color 0.2s, background 0.2s; }
+    nav a:hover { color: var(--dark); background: var(--light); }
+    .btn { background: var(--accent) !important; color: #fff !important; border-radius: 8px !important; font-weight: 600 !important; }
+    .btn:hover { background: #2e5248 !important; }
+
+    /* HERO */
+    .hero {
+      display: grid; grid-template-columns: 1fr 360px; gap: 60px; align-items: center;
+      max-width: 1120px; margin: 0 auto; padding: 80px 40px 60px;
+    }
+    .hero-badge {
+      display: inline-block; padding: 5px 14px;
+      background: var(--off-white); border: 1px solid var(--light); border-radius: 100px;
+      font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif; font-size: 2.9rem; line-height: 1.15;
+      letter-spacing: -0.02em; color: var(--dark); margin-bottom: 18px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 460px; margin-bottom: 30px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-actions a {
+      padding: 11px 22px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.2s;
+    }
+    .hero-actions .primary { background: var(--accent); color: #fff; }
+    .hero-actions .primary:hover { background: #2e5248; }
+    .hero-actions .ghost { border: 1.5px solid var(--accent); color: var(--accent); }
+    .hero-actions .ghost:hover { background: var(--accent); color: #fff; }
+
+    /* PROFILE PHOTO — used in hero and about */
+    .profile-photo {
+      width: 100%; aspect-ratio: 3/4; border-radius: 14px;
+      overflow: hidden; background: var(--light);
+    }
+    .profile-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      display: block;
+    }
+
+    /* STATS */
+    .stats-bar { background: var(--dark); padding: 28px 40px; }
+    .stats-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px; }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--white); }
+    .stat-label { font-size: 0.78rem; color: var(--mid); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+    /* SECTIONS */
+    .wrap { padding: 80px 40px; max-width: 1120px; margin: 0 auto; }
+    .wrap-bg { background: var(--off-white); }
+    .wrap-bg .wrap { max-width: 1120px; }
+    .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; letter-spacing: -0.02em; color: var(--dark); margin-bottom: 40px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 240px 1fr; gap: 60px; align-items: start; }
+    .about-text h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 4px; }
+    .about-text .role { color: var(--muted); margin-bottom: 20px; font-size: 0.9rem; }
+    .about-text p { color: var(--muted); margin-bottom: 14px; }
+    .about-text .school { font-size: 0.88rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 12px; margin-top: 20px; }
+
+    /* CARDS */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: var(--white); border: 1px solid var(--light); border-radius: 12px; padding: 26px; transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.07); transform: translateY(-2px); }
+    .card-icon { font-size: 1.4rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .card ul { list-style: none; padding: 0; }
+    .card ul li { font-size: 0.85rem; color: var(--muted); padding: 5px 0; border-bottom: 1px solid var(--light); }
+    .card ul li:last-child { border-bottom: none; }
+
+    /* PORTFOLIO */
+    .portfolio-card { border: 1px solid var(--light); border-radius: 12px; overflow: hidden; background: var(--white); transition: box-shadow 0.2s; }
+    .portfolio-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.07); }
+    .p-thumb { width: 100%; height: 165px; overflow: hidden; background: var(--light); display: flex; align-items: center; justify-content: center; }
+    .p-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p-thumb .icon { font-size: 2.5rem; color: var(--mid); }
+    .p-body { padding: 20px; }
+    .p-body strong { display: block; font-size: 0.95rem; margin-bottom: 6px; }
+    .p-body p { font-size: 0.85rem; color: var(--muted); }
+    .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.75rem; padding: 3px 10px; background: var(--off-white); border: 1px solid var(--light); border-radius: 100px; color: var(--muted); }
+
+    /* RESUME CARDS */
+    .r-card { background: var(--white); border: 1px solid var(--light); border-radius: 12px; padding: 24px; }
+    .r-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--light); }
+    .r-card ul { list-style: none; padding: 0; }
+    .r-card ul li { font-size: 0.87rem; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--off-white); display: flex; gap: 8px; }
+    .r-card ul li::before { content: "→"; color: var(--accent); flex-shrink: 0; }
+    .r-card ul li:last-child { border-bottom: none; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact-info h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 10px; }
+    .contact-info p { color: var(--muted); margin-bottom: 24px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 10px; }
+    .socials a { padding: 8px 16px; border: 1.5px solid var(--light); border-radius: 8px; font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+    .socials a:hover { border-color: var(--accent); color: var(--accent); }
+    form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    input, textarea {
+      padding: 12px 16px; border: 1.5px solid var(--light); border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--dark);
+      background: var(--white); outline: none; transition: border-color 0.2s; width: 100%;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 130px; }
+    button[type="submit"] {
+      align-self: flex-start; padding: 12px 24px;
+      background: var(--accent); color: #fff; border: none; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s;
+    }
+    button[type="submit"]:hover { background: #2e5248; }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: var(--mid); text-align: center; padding: 28px; font-size: 0.85rem; }
+    footer span { color: var(--accent-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 50px 24px 40px; gap: 36px; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero > div:last-child { max-width: 280px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-grid > div:first-child { max-width: 240px; }
+      .grid-3, .grid-2, .contact-grid { grid-template-columns: 1fr; }
+      .wrap { padding: 60px 24px; }
+      .nav { padding: 14px 24px; }
+    }
+    @media (max-width: 600px) {
+      nav a:not(.btn) { display: none; }
+      .hero h1 { font-size: 1.9rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-bar { padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a class="logo" href="#home">Jade<span>.</span>dev</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact" class="btn" style="padding:9px 18px;">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div>
+        <div class="hero-badge">Available for freelance work</div>
+        <h1>Building clean, <em>responsive</em> websites that convert</h1>
+        <p>Hi, I'm Jade — a web developer and designer based in the Philippines. I create high-performing websites that help businesses establish a strong online presence.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="primary">Get a Free Proposal</a>
+          <a href="#portfolio" class="ghost">View My Work</a>
+        </div>
+      </div>
+      <div class="profile-photo">
+        <img src="img/jade.img.jpg" alt="Ryan Jade B. Paluga" />
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+      <div class="stats-inner">
+        <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Projects Completed</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Core Skills</div></div>
+        <div class="stat"><div class="stat-num">BS IT</div><div class="stat-label">Caraga State Univ.</div></div>
+        <div class="stat"><div class="stat-num">$4–8</div><div class="stat-label">Per Hour</div></div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="wrap" id="about">
+      <div class="eyebrow">About</div>
+      <h2>Who I Am</h2>
+      <div class="about-grid">
+        <div class="profile-photo">
+          <img src="img/jade.img.jpg" alt="Ryan Jade B. Paluga" />
+        </div>
+        <div class="about-text">
+          <h3>Ryan Jade B. Paluga</h3>
+          <p class="role">Web Developer · Graphic Designer · Web Designer</p>
+          <p>A <strong>Web Developer</strong> who builds and maintains websites using HTML, CSS, and JavaScript — ensuring sites work properly, load fast, and function smoothly.</p>
+          <p>As a <strong>Web Designer</strong>, I plan layouts and visual aesthetics — choosing colors, fonts, and structure so sites look great and feel intuitive to use.</p>
+          <p>As a <strong>Graphic Designer</strong>, I create logos, banners, social media graphics, and other visual content that communicates strong brand messages.</p>
+          <p>Currently pursuing BS Information Technology at Caraga State University with hands-on experience in HTML5, CSS3, JavaScript, PHP/Node.js, and MySQL.</p>
+          <p class="school">Caraga State University — BS Information Technology (SY: 2026–2030)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <div class="wrap-bg">
+      <div class="wrap" id="services">
+        <div class="eyebrow">What I Offer</div>
+        <h2>Services & Rates</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Social Media Management</h3>
+            <p>Strategy, content creation, posting, engagement, analytics, and optimization across major platforms.</p>
+            <ul>
+              <li>Basic: $8 / hour</li>
+              <li>Standard: $6 / hour (20 hrs/week)</li>
+              <li>Premium: $4 / hour (40 hrs/week)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Graphics Design</h3>
+            <p>Brand visuals, posts, banners, logos, and ad creatives aligned with your brand kit and goals.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Responsive sites built with HTML5, CSS3, JavaScript, PHP, Node.js, MySQL, and WordPress.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <section class="wrap" id="portfolio">
+      <div class="eyebrow">Projects</div>
+      <h2>Portfolio</h2>
+      <div class="grid-3">
+        <div class="portfolio-card">
+          <div class="p-thumb">
+            <img src="img/basta.png" alt="Student Portal System screenshot" />
+          </div>
+          <div class="p-body">
+            <strong>Student Portal System</strong>
+            <p>Built for Caraga State University IT Department</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">MySQL</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card">
+          <div class="p-thumb">
+		  	 <img src="img/jadehuhu.png" alt="Portfolio Website"/>
+		  </div>
+          <div class="p-body">
+            <strong>Portfolio Website</strong>
+            <p>Showcase projects and web apps with GitHub versioning</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Git</span></div>
+          </div>
+        </div>
+    </section>
+    <!-- RESUME -->
+    <div class="wrap-bg">
+      <div class="wrap" id="resume">
+        <div class="eyebrow">Background</div>
+        <h2>Education & Skills</h2>
+        <div class="grid-2">
+          <div class="r-card">
+            <h3>Educational Attainment</h3>
+            <ul>
+              <li>Caraga State University — BS Information Technology (SY: 2026–2030)</li>
+              <li>Gingoog City Comprehensive National High School (SY: 2020–2026)</li>
+              <li>San Juan Central School (SY: 2013–2019)</li>
+            </ul>
+          </div>
+          <div class="r-card">
+            <h3>Professional Skills</h3>
+            <ul>
+              <li>HTML5, CSS3, JavaScript</li>
+              <li>Responsive Web Design (Mobile-First)</li>
+              <li>Bootstrap, basic React</li>
+              <li>PHP / Node.js / MySQL</li>
+              <li>UI/UX Fundamentals, Git</li>
+              <li>WordPress & CMS basics</li>
+            </ul>
+          </div>
+          <div class="r-card">
+            <h3>Training & Seminars</h3>
+            <ul>
+              <li>Web Development Fundamentals</li>
+              <li>Responsive Design</li>
+              <li>HTML/CSS/JS Essentials</li>
+            </ul>
+          </div>
+          <div class="r-card">
+            <h3>Work Experience</h3>
+            <ul>
+              <li>Web Developer Intern — Caraga State University IT Dept.</li>
+              <li>Freelance Web Developer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="wrap" id="contact">
+      <div class="eyebrow">Get in Touch</div>
+      <h2>Let's Work Together</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Have a project in mind?</h3>
+          <p>Tell me about your project, goals, and timeline. I'll respond with a tailored proposal and competitive rate.</p>
+          <div class="socials">
+            <a href="#">📘 Facebook</a>
+            <a href="#">📸 Instagram</a>
+            <a href="#">💼 LinkedIn</a>
+            <a href="#">🐦 Twitter</a>
+          </div>
+        </div>
+        <form action="#" method="post">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Email address" required />
+          </div>
+          <textarea name="message" placeholder="Tell me about your project..." required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> <span>Ryan Jade B. Paluga</span>. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
